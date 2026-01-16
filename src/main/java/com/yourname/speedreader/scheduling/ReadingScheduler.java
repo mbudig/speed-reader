@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 import com.yourname.speedreader.domain.ReadingUnit;
 import com.yourname.speedreader.domain.ReadingUnitFactory;
 import com.yourname.speedreader.domain.Token;
+import com.yourname.speedreader.domain.TokenType;
 
 public class ReadingScheduler {
     private final Iterator<Token> tokenIterator;
@@ -35,11 +36,16 @@ public class ReadingScheduler {
                 continue;
             }
 
-            Token token = tokenIterator.next();              // pull next token lazily
-            ReadingUnit unit = factory.fromToken(token);     // create ReadingUnit
-            displayCallback.accept(unit);                    // display word
+            // pull next token
+            Token token = tokenIterator.next();              
 
-            try { Thread.sleep(unit.getDurationMs()); } catch (InterruptedException ignored) {}
+            // only process tokens that are not EOF
+            if (token.type() != TokenType.EOF) {
+                ReadingUnit unit = factory.fromToken(token);// create ReadingUnit
+                displayCallback.accept(unit);               // display word
+
+                try { Thread.sleep(unit.getDurationMs()); } catch (InterruptedException ignored) {}
+            }
         }
     }
 
