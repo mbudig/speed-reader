@@ -23,7 +23,7 @@ public class ReadingUnit {
         int length = Math.max(1, end - start + 1);
         int orp = (int) Math.floor(0.4 * length);
 
-        return start + orp;
+        return orp;
     }
 
     public String getContent() { return content; }
